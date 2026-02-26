@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Drift — Interactive Space Experience</title>
+    <meta
+      name="description"
+      content="Nova Drift is a cinematic, interactive single-page website built with pure HTML, CSS, and JavaScript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+
+    <header class="site-header glass">
+      <div class="logo-wrap">
+        <div class="logo-dot"></div>
+        <p class="logo">Nova Drift</p>
+      </div>
+      <nav>
+        <a href="#missions">Missions</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#signals">Signals</a>
+      </nav>
+      <button id="themeToggle" class="ghost-btn" aria-label="Toggle color mode">
+        <span class="btn-icon">✦</span> Shift Mood
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Interactive Storyworld</p>
+          <h1>
+            Drift Through a Living
+            <span>Digital Nebula</span>
+          </h1>
+          <p class="lead">
+            A cinematic front-end concept crafted for static hosting. Move your cursor,
+            scroll the layers, and watch the universe react in real time.
+          </p>
+          <div class="hero-actions">
+            <a href="#missions" class="cta">Launch Experience</a>
+            <button class="ghost-btn" id="surpriseBtn">Generate Cosmic Signal</button>
+          </div>
+          <p id="signalOutput" class="signal-text" aria-live="polite"></p>
+        </div>
+
+        <div class="orbital-ui reveal" aria-hidden="true">
+          <div class="planet planet-main"></div>
+          <div class="planet-ring"></div>
+          <div class="planet planet-small one"></div>
+          <div class="planet planet-small two"></div>
+          <div class="scanlines"></div>
+        </div>
+      </section>
+
+      <section id="missions" class="panel">
+        <div class="section-title reveal">
+          <p class="eyebrow">Mission Console</p>
+          <h2>Choose your next expedition</h2>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card reveal" data-tilt>
+            <h3>Crystal Ocean of Nereid</h3>
+            <p>
+              Glide above mirror-water canyons where auroras behave like intelligent light.
+            </p>
+            <span>Difficulty · Adaptive</span>
+          </article>
+          <article class="mission-card reveal" data-tilt>
+            <h3>The Singing Asteroid Belt</h3>
+            <p>
+              Navigate harmonic debris fields that pulse in sync with your movement.
+            </p>
+            <span>Difficulty · Intense</span>
+          </article>
+          <article class="mission-card reveal" data-tilt>
+            <h3>Archive of Forgotten Suns</h3>
+            <p>
+              Discover dying stars preserved as interactive memory sculptures.
+            </p>
+            <span>Difficulty · Deep Focus</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="timeline" class="panel timeline">
+        <div class="section-title reveal">
+          <p class="eyebrow">Flight Timeline</p>
+          <h2>The journey unfolds in phases</h2>
+        </div>
+        <div class="timeline-track">
+          <div class="timeline-node reveal">
+            <h4>Phase 01 — Ignition</h4>
+            <p>Systems wake, starlight calibrates, and your route is generated.</p>
+          </div>
+          <div class="timeline-node reveal">
+            <h4>Phase 02 — Drift</h4>
+            <p>Microgravity visualizations and signal layers converge around your pointer.</p>
+          </div>
+          <div class="timeline-node reveal">
+            <h4>Phase 03 — Contact</h4>
+            <p>Captured anomalies are translated into ambient code and color.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="signals" class="panel signal-panel reveal">
+        <p class="eyebrow">Live Telemetry</p>
+        <h2>Real-time browser stats</h2>
+        <div class="stats-grid">
+          <div><span id="statTime">--:--:--</span><p>Ship Time</p></div>
+          <div><span id="statWidth">0</span><p>Viewport Width</p></div>
+          <div><span id="statHeight">0</span><p>Viewport Height</p></div>
+          <div><span id="statPointer">0, 0</span><p>Pointer Vector</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as a pure static experience — perfect for AWS S3 hosting.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
